@@ -10,6 +10,15 @@
 #include <dt-bindings/zmk/bt.h>
 
 / {
+    conditional_layers {
+    compatible = "zmk,conditional-layers";
+
+        tri_layer {
+            if-layers = <1 2>;
+            then-layer = <3>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -80,7 +89,7 @@
                 &kp RET     &kp N      &kp M      &kp LT     &kp GT     &kp QMARK  &kp RSHFT
 
                 /* Row 4 */
-                &kp LCTRL   &kp LGUI   &kp LALT   &kp LA(GRAVE) &mo 3   &none     &kp DEL
+                &kp LCTRL   &kp LGUI   &kp LALT   &kp LA(GRAVE)   &trans  &none &kp DEL
                 &kp DEL     &none      &trans     &kp HOME   &kp PG_DN  &kp PG_UP  &kp END
             >;
         };
